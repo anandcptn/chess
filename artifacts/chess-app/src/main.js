@@ -95,7 +95,8 @@ class StockfishEngine {
   }
   _init() {
     try {
-      const blob = new Blob([`importScripts('${location.origin}/stockfish.js')`], { type: 'application/javascript' });
+      const sfUrl = new URL('stockfish.js', location.origin + import.meta.env.BASE_URL).href;
+      const blob = new Blob([`importScripts('${sfUrl}')`], { type: 'application/javascript' });
       this.worker = new Worker(URL.createObjectURL(blob));
       this.worker.onmessage = (e) => this._onMsg(e.data);
       this.worker.onerror = (e) => console.warn('Stockfish error', e);
